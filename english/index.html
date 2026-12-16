@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTE English word practice</title>
+<meta name="claude:search" content="A practice page for a primary school English test with twenty vocabulary words from the book Giraffe, Pelly and Me. Children flip flashcards, take a meaning quiz, and do a spelling dictation where the word is read aloud and typed in. Also includes grammar questions on a/an and time and cause conjunctions. Bright yellow and blue study tool, like a vocabulary trainer.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8dc,#14213d);--card:light-dark(#ffffff,#1e2d52);--ink:light-dark(#14213d,#fff8dc);--sun:#ffc914;--blue:light-dark(#1d4ed8,#7aa2ff);--coral:#ff5a5f;--ok:#0f9d58;--line:light-dark(#e8dfb8,#33456f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{min-height:44px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 16px;cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sun);color:#14213d;padding:20px 16px 0}
+.w{max-width:900px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 4px}
+header p{margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button{border-radius:14px 14px 0 0;border-bottom:0;background:#ffe27a;color:#14213d;border-color:#14213d}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.set{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.set button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+main{padding:0 16px 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.big{font-size:clamp(34px,8vw,56px);font-weight:800;line-height:1.05;color:var(--blue);margin:0}
+.def{font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta{opacity:.75;font-size:15px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:500}
+.opts .right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts .wrong{background:var(--coral);color:#fff;border-color:var(--coral)}
+input[type=text]{width:100%;font-size:24px;padding:10px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.go{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fb{font-weight:700;font-size:20px;min-height:30px}
+.good{color:var(--ok)}.bad{color:var(--coral)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.hidden{display:none}
+footer{text-align:center;font-size:14px;opacity:.7;padding-bottom:24px}
+</style>
+<header><div class="w">
+<h1>PTE English: word practice</h1>
+<p>Giraffe, Pelly and Me · 20 words · test on Friday</p>
+<nav role="tablist">
+<button role="tab" data-m="cards" aria-selected="true">Flashcards</button>
+<button role="tab" data-m="quiz" aria-selected="false">Meaning quiz</button>
+<button role="tab" data-m="spell" aria-selected="false">Spelling</button>
+<button role="tab" data-m="gram" aria-selected="false">Grammar</button>
+</nav></div></header>
+<main><div class="w">
+<div class="set" id="sets">
+<span>Words:</span>
+<button data-s="a" aria-pressed="false">1–10 (to p. 13)</button>
+<button data-s="b" aria-pressed="false">11–20 (p. 14–23)</button>
+<button data-s="all" aria-pressed="true">All 20</button>
+</div>
+<div class="card" id="stage"></div>
+</div></main>
+<footer>Tip: say the meaning in your own words before you flip the card.</footer>
+<script>
+{
+const W=[
+["enthralled","So amazed and interested in something that you cannot look away, almost like you are under a magic spell.","Double l: enthra-LL-ed"],
+["porcelain","A smooth, hard, shiny material made from special baked clay, used for fancy dishes, teacups and dolls.","Ends in -lain"],
+["lavatory","A fancy word for a bathroom or a room with a toilet and a sink.","lav-a-tory"],
+["canary","A small, bright yellow songbird often kept as a pet because of its cheerful singing.","One n, one r"],
+["tremendous","Huge, giant or super amazing.","Ends in -dous"],
+["bannister","The handrail along the side of a staircase that helps you keep your balance.","Double n: ba-NN-ister"],
+["brass","A shiny, yellow-gold, strong metal used for trumpets, doorknobs and buttons.","Double s"],
+["splintering","Breaking apart into tiny, sharp pieces of wood, glass or bone.","splinter + ing"],
+["baffled","Completely confused and puzzled because something makes no sense.","Double f: ba-FF-led"],
+["fishmonger","A person whose job is to sell fresh fish and seafood at a market or shop.","fish + monger"],
+["practically","Almost completely or nearly.","practic + ALLY"],
+["measure","To find out the exact size, length, weight or amount of something with a tool like a ruler or scale.","mea-sure (ea!)"],
+["stale","No longer fresh or crisp because it has been left out too long, like hard bread.","Ends with silent e"],
+["amazement","A feeling of great surprise and wonder.","amaze + ment"],
+["jiggled","Moved up and down or side to side with quick little shakes.","Double g: ji-GG-led"],
+["salmon","A large fish with pinkish-orange meat that swims from rivers to the ocean and back.","Silent l: sa-L-mon"],
+["chauffeur","A person whose job is to drive a car for someone else.","ch-AU-FF-EUR"],
+["view","The area your eyes can see.","v-i-e-w"],
+["glorious","Wonderfully bright, beautiful and amazing.","Ends in -ious"],
+["envelope","A flat paper pocket with a sticky flap that keeps a letter safe when you post it.","en-ve-lope"]
+];
+const G=[
+["I saw ___ owl in the tree.",["an","a"],0,"'owl' starts with a vowel sound → an."],
+["We waited for ___ hour.",["an","a"],0,"The h in 'hour' is silent → an hour."],
+["She has ___ uniform for school.",["a","an"],0,"'uniform' starts with a 'you' sound → a."],
+["He bought ___ envelope.",["an","a"],0,"'envelope' starts with a vowel sound → an."],
+["It was ___ glorious morning.",["a","an"],0,"'glorious' starts with a consonant sound → a."],
+["I brushed my teeth ___ I went to bed. (time)",["before","because","but"],0,"before tells us WHEN."],
+["Wait here ___ the chauffeur arrives. (time)",["until","because","so"],0,"until tells us HOW LONG / WHEN."],
+["She read a book ___ she waited. (time)",["while","because","so"],0,"while = at the same time."],
+["The bread was stale ___ it was left out all week. (cause)",["because","while","until"],0,"because tells us WHY."],
+["___ it was raining, we stayed inside. (cause)",["As","Until","Before"],0,"As / Since can mean 'because'."],
+["He was baffled ___ the riddle had no clues. (cause)",["because","after","while"],0,"because gives the reason."],
+["___ the bell rang, we ran outside. (time)",["As soon as","Because","Since"],0,"as soon as = right at the moment when."]
+];
+const st=document.getElementById('stage');
+let mode='cards',set='all',list=[],i=0,flip=false,score=0,tries=0,miss=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const pool=()=>set==='a'?W.slice(0,10):set==='b'?W.slice(10):W;
+const bar=()=>`<div class="bar"><i style="width:${Math.round(i/list.length*100)}%"></i></div><div class="meta">${Math.min(i+1,list.length)} / ${list.length}${mode!=='cards'?` · score ${score}`:''}</div>`;
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function start(){i=0;score=0;flip=false;miss=[];
+ list=mode==='gram'?shuf(G):shuf(pool());
+ document.getElementById('sets').classList.toggle('hidden',mode==='gram');render()}
+function done(){
+ const m=miss.length?`<p>Practise again: <b>${miss.map(esc).join(', ')}</b></p>`:'<p>No mistakes. Great job!</p>';
+ st.innerHTML=`<p class="big">${mode==='cards'?'All done!':score+' / '+list.length}</p>${mode==='cards'?'':m}<div class="row"><button class="go" id="again">Again</button></div>`;
+ document.getElementById('again').onclick=start}
+function render(){
+ if(i>=list.length)return done();
+ if(mode==='cards'){const [w,d,t]=list[i];
+  st.innerHTML=`${bar()}<p class="big">${esc(w)}</p>${flip?`<p class="def">${esc(d)}</p><p class="meta">Spelling tip: ${esc(t)}</p>`:'<p class="meta">What does it mean? Say it, then flip.</p>'}
+  <div class="row"><button id="say">🔊 Listen</button><button class="go" id="flip">${flip?'Next word':'Show meaning'}</button></div>`;
+  document.getElementById('say').onclick=()=>say(w);
+  document.getElementById('flip').onclick=()=>{if(flip){i++;flip=false}else flip=true;render()};
+ }else if(mode==='quiz'){const [w,d]=list[i];
+  const opts=shuf([[w,1],...shuf(pool().filter(x=>x[0]!==w)).slice(0,3).map(x=>[x[0],0])]);
+  st.innerHTML=`${bar()}<p class="def"><b>Which word means:</b> ${esc(d)}</p><div class="opts">${opts.map(o=>`<button data-ok="${o[1]}">${esc(o[0])}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
+  answer(w);
+ }else if(mode==='gram'){const [q,o,c,ex]=list[i];
+  const opts=shuf(o.map((t,k)=>[t,k===c?1:0]));
+  st.innerHTML=`${bar()}<p class="def"><b>Choose the right word:</b><br>${esc(q)}</p><div class="opts">${opts.map(x=>`<button data-ok="${x[1]}">${esc(x[0])}</button>`).join('')}</div><p class="fb" id="fb"></p><p class="meta hidden" id="ex">${esc(ex)}</p>`;
+  answer(q);
+ }else{const [w,d]=list[i];tries=0;
+  st.innerHTML=`${bar()}<p class="def">Listen and write the word.</p><p class="meta">Hint: ${esc(d)}</p>
+  <div class="row"><button id="say">🔊 Say the word</button></div>
+  <form id="f" class="row"><input type="text" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your spelling"><button class="go">Check</button></form><p class="fb" id="fb"></p>`;
+  const inp=document.getElementById('sp'),fb=document.getElementById('fb');
+  document.getElementById('say').onclick=()=>say(w);
+  setTimeout(()=>{inp.focus();say(w)},150);
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();
+   if(fb.dataset.next){i++;return render()}
+   const a=inp.value.trim().toLowerCase();if(!a)return;
+   if(a===w){if(!tries)score++;fb.className='fb good';fb.textContent='Correct! Press Enter for the next word.';fb.dataset.next=1}
+   else{tries++;if(!miss.includes(w))miss.push(w);
+    if(tries<2){fb.className='fb bad';fb.textContent='Not quite, try once more.';inp.select()}
+    else{fb.className='fb bad';fb.innerHTML=`It is spelled <u>${esc(w)}</u>. Press Enter to go on.`;fb.dataset.next=1}}
+  };
+ }}
+function answer(key){
+ const fb=document.getElementById('fb');let used=false;
+ st.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  if(used){i++;return render()}used=true;
+  const ok=b.dataset.ok==='1';
+  st.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('right')});
+  if(ok){score++;fb.className='fb good';fb.textContent='Correct! Tap any answer to go on.'}
+  else{b.classList.add('wrong');miss.push(mode==='gram'?key:key);fb.className='fb bad';fb.textContent='Not quite. Tap any answer to go on.'}
+  const ex=document.getElementById('ex');if(ex)ex.classList.remove('hidden');
+ });
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));start()});
+document.querySelectorAll('#sets button').forEach(b=>b.onclick=()=>{set=b.dataset.s;document.querySelectorAll('#sets button').forEach(x=>x.setAttribute('aria-pressed',x===b));start()});
+start();
+}
+</script>
+</body>
+</html>
